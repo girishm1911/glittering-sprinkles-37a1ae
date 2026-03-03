@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EV Range Predictor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>⚡ EV Range Predictor</h1>
+        </header>
+
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <h2>Vehicle Data</h2>
+                
+                <div class="input-group">
+                    <label for="batteryPercentage">
+                        <span class="label-icon">🔋</span>
+                        Battery Percentage (%)
+                    </label>
+                    <input type="number" id="batteryPercentage" min="0" max="100" placeholder="e.g., 75" required>
+                    <div class="battery-indicator">
+                        <div class="battery-bar" id="batteryBar"></div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="batteryCapacity">
+                        <span class="label-icon">⚡</span>
+                        Battery Capacity (Wh)
+                    </label>
+                    <input type="number" id="batteryCapacity" min="1" placeholder="e.g., 75000" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="efficiency">
+                        <span class="label-icon">📊</span>
+                        Efficiency (Wh/km)
+                    </label>
+                    <input type="number" id="efficiency" min="1" step="0.1" placeholder="e.g., 150" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="avgSpeed">
+                        <span class="label-icon">🚗</span>
+                        Average Speed (km/h) <span class="optional">(Optional)</span>
+                    </label>
+                    <input type="number" id="avgSpeed" min="1" placeholder="e.g., 60">
+                </div>
+
+                <button id="calculateBtn" class="calculate-btn">
+                    <span>Calculate Range</span>
+                </button>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2>Results</h2>
+                
+                <div class="result-cards">
+                    <div class="result-card" id="remainingEnergyCard">
+                        <div class="result-icon">⚡</div>
+                        <div class="result-label">Remaining Energy</div>
+                        <div class="result-value" id="remainingEnergy">-</div>
+                        <div class="result-unit">Wh</div>
+                    </div>
+
+                    <div class="result-card primary" id="rangeCard">
+                        <div class="result-icon">🛣️</div>
+                        <div class="result-label">Estimated Range</div>
+                        <div class="result-value" id="estimatedRange">-</div>
+                        <div class="result-unit">km</div>
+                    </div>
+
+                    <div class="result-card" id="batteryStatusCard">
+                        <div class="result-icon" id="batteryStatusIcon">🔋</div>
+                        <div class="result-label">Battery Status</div>
+                        <div class="result-value" id="batteryStatus">-</div>
+                        <div class="result-unit" id="batteryStatusSubtext">&nbsp;</div>
+                    </div>
+                </div>
+
+                <!-- Alerts -->
+                <div class="alerts-container" id="alertsContainer"></div>
+
+                <!-- Charging Station Suggestion -->
+                <div class="charging-suggestion" id="chargingSuggestion" style="display: none;">
+                    <div class="suggestion-header">
+                        <span class="suggestion-icon">🔌</span>
+                        <span>Charging Station Nearby</span>
+                    </div>
+                    <div class="suggestion-content" id="suggestionContent"></div>
+                </div>
+            </section>
+
+            <!-- Chart Section -->
+            <section class="chart-section" id="chartSection" style="display: none;">
+                <h2>Range vs Battery Level</h2>
+                <div class="chart-container">
+                    <canvas id="rangeChart"></canvas>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section class="history-section" id="historySection">
+                <div class="history-header">
+                    <h2>Calculation History</h2>
+                    <button id="clearHistoryBtn" class="clear-btn" style="display: none;">Clear</button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <p class="empty-state">No calculations yet</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>EV Range Predictor &copy; 2026</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
